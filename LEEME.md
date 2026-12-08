@@ -36,3 +36,13 @@ Si la página sale en blanco, casi siempre falta una coma o unas comillas: revis
 
 ## Enlaces directos a una pantalla
 `us-history.html#units` · `us-history.html#contact`
+
+## Alto automático del iframe en Moodle (celular)
+En celular/tablet la intro puede ajustar el alto del iframe a su contenido, para que no haya scroll dentro del iframe.
+Para activarlo, un administrador de Moodle pega **una sola vez** el contenido de `moodle/ajuste-iframe.html` en:
+**Administración del sitio → Apariencia → HTML adicional → "Antes del cierre de BODY"**.
+
+- Sirve para todos los cursos; no hay que tocar los iframes.
+- En computador el iframe conserva el alto que tiene en Moodle.
+- Si el script no está, las intros funcionan igual que siempre (con scroll interno).
+- El script solo acepta mensajes de `https://proyectosaes.github.io`. Si las intros se publican en otro dominio, cambia `ORIGEN` en ese archivo.

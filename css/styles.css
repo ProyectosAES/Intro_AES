@@ -242,3 +242,20 @@ body{font-family:var(--bs-font-sans-serif);color:var(--aes-ink);background:var(-
   .aes-modal .modal-dialog{margin-top:.75rem;margin-bottom:.75rem}
 }
 .copy{align-self:stretch;padding:0 1rem}
+
+/* ===== Alto automatico en el iframe de Moodle (celular / tablet) =====
+   La clase "auto-alto" la pone js/app.js solo cuando Moodle tiene el script de
+   moodle/ajuste-iframe.html. Las pantallas crecen hacia abajo y el iframe se
+   ajusta a ellas, asi no hay scroll dentro del iframe. */
+@media (max-width:991.98px){
+  html.auto-alto,html.auto-alto body{height:auto}
+  html.auto-alto body{overflow:hidden}
+  html.auto-alto .aes-nav{position:relative;height:var(--nav-h)}
+  html.auto-alto .view{position:relative;top:auto;bottom:auto;overflow:visible}
+  html.auto-alto .view.active{display:block}
+  html.auto-alto .view-contact.active{display:flex}
+  html.auto-alto .view-units .wrap{padding-bottom:1.6rem}
+  html.auto-alto .hero-figure img{max-height:none}
+  /* el modal se muestra arriba (Moodle desplaza la pagina hasta el inicio de la intro) */
+  html.auto-alto .aes-modal .modal-dialog{align-items:flex-start;min-height:0;margin-top:1rem}
+}

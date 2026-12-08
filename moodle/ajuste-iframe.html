@@ -1,0 +1,51 @@
+<!--
+  AJUSTE AUTOMATICO DEL ALTO DE LAS INTROS EN MOODLE
+  ---------------------------------------------------------------------------
+  Donde pegarlo (una sola vez, sirve para todos los cursos):
+    Administracion del sitio > Apariencia > HTML adicional >
+    "Antes del cierre de BODY"  (requiere permisos de administrador)
+
+  Que hace:
+    - Las intros avisan su alto y este script ajusta el iframe a ese alto,
+      para que en el celular no haya scroll dentro del iframe.
+    - En computador el iframe conserva el alto que tiene en Moodle.
+    - Solo acepta mensajes de https://proyectosaes.github.io (donde estan publicadas las intros).
+-->
+<script>
+(function () {
+  var ORIGEN = 'https://proyectosaes.github.io';
+  var ALTO_MENU_MOODLE = 80; // px que ocupa la barra superior fija de Moodle
+
+  function iframeDe(fuente) {
+    var lista = document.getElementsByTagName('iframe');
+    for (var i = 0; i < lista.length; i++) if (lista[i].contentWindow === fuente) return lista[i];
+    return null;
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== ORIGEN || !e.data) return;
+    var f = iframeDe(e.source);
+    if (!f) return;
+    var d = e.data;
+
+    if (d.tipo === 'aes-intro-hola') {
+      e.source.postMessage({ tipo: 'aes-intro-ok' }, ORIGEN);
+    } else if (d.tipo === 'aes-intro-altura') {
+      if (f.dataset.aesAltoOriginal === undefined) f.dataset.aesAltoOriginal = f.style.height || '';
+      f.style.height = (typeof d.altura === 'number' && d.altura > 0) ? d.altura + 'px' : f.dataset.aesAltoOriginal;
+    } else if (d.tipo === 'aes-intro-subir') {
+      var y = f.getBoundingClientRect().top + (Number(d.y) || 0);
+      // solo desplaza si el punto quedo fuera de la parte visible
+      if (y < ALTO_MENU_MOODLE || y > window.innerHeight - 120) {
+        window.scrollTo({ top: window.pageYOffset + y - ALTO_MENU_MOODLE, behavior: 'smooth' });
+      }
+    }
+  });
+
+  // por si alguna intro cargo antes que este script
+  var lista = document.getElementsByTagName('iframe');
+  for (var i = 0; i < lista.length; i++) {
+    try { lista[i].contentWindow.postMessage({ tipo: 'aes-intro-ok' }, ORIGEN); } catch (err) {}
+  }
+})();
+</script>

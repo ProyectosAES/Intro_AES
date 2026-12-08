@@ -231,12 +231,52 @@
     if (nav.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(nav).hide();
   }
 
+  // ---------- alto automatico dentro del iframe de Moodle ----------
+  // Solo se activa si la pagina de Moodle tiene el script de moodle/ajuste-iframe.html
+  // y responde al saludo. Solo aplica en el diseno de celular/tablet (< 992px);
+  // en computador el iframe conserva su alto original.
+  var enIframe = window.parent !== window;
+  var movil = window.matchMedia('(max-width: 991.98px)');
+  var autoAlto = false;
+  var ultimoAlto = -1;
+
+  function avisar(datos) { if (enIframe) window.parent.postMessage(datos, '*'); }
+  function enviarAlto() {
+    if (!autoAlto) return;
+    var alto = movil.matches ? Math.ceil(app.getBoundingClientRect().height) : null;
+    if (alto === ultimoAlto) return;
+    ultimoAlto = alto;
+    avisar({ tipo: 'aes-intro-altura', altura: alto });
+  }
+  // Pide a Moodle que desplace la pagina hasta la posicion y (px desde el inicio de la intro)
+  function llevarA(y) {
+    if (autoAlto && movil.matches) avisar({ tipo: 'aes-intro-subir', y: Math.max(0, Math.round(y)) });
+  }
+  function activarAutoAlto() {
+    if (autoAlto) return;
+    autoAlto = true;
+    document.documentElement.classList.add('auto-alto');
+    if (window.ResizeObserver) new ResizeObserver(enviarAlto).observe(app);
+    window.addEventListener('resize', enviarAlto);
+    enviarAlto();
+  }
+  if (enIframe) {
+    window.addEventListener('message', function (e) {
+      if (e.source === window.parent && e.data && e.data.tipo === 'aes-intro-ok') activarAutoAlto();
+    });
+    // saludo (se repite por si Moodle aun no habia cargado su script)
+    [0, 1000, 3000].forEach(function (t) {
+      setTimeout(function () { if (!autoAlto) avisar({ tipo: 'aes-intro-hola' }); }, t);
+    });
+  }
+
   document.querySelectorAll('[data-view]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var v = a.getAttribute('data-view');
       if (location.hash !== '#' + v) history.pushState(null, '', '#' + v);
       mostrar(v);
+      llevarA(0);
     });
   });
   window.addEventListener('popstate', function () { mostrar(location.hash.slice(1)); });
@@ -245,13 +285,16 @@
   // Acordeon: al abrir una unidad, llevar su cabecera a la vista
   document.querySelectorAll('#unitAccordion .accordion-collapse').forEach(function (c) {
     c.addEventListener('shown.bs.collapse', function () {
-      c.previousElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var cab = c.previousElementSibling;
+      if (autoAlto && movil.matches) llevarA(cab.getBoundingClientRect().top - app.getBoundingClientRect().top - 8);
+      else cab.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
   // El video solo se carga al abrir el modal y se detiene al cerrarlo
   var modal = document.getElementById('descModal');
   var frame = modal.querySelector('iframe[data-src]');
+  modal.addEventListener('show.bs.modal', function () { llevarA(0); });
   if (frame) {
     modal.addEventListener('show.bs.modal', function () { frame.src = frame.getAttribute('data-src'); });
     modal.addEventListener('hidden.bs.modal', function () { frame.src = 'about:blank'; });
