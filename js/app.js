@@ -57,11 +57,11 @@
 
   // ---------- menu superior ----------
   var html = '' +
-    '<nav class="navbar navbar-expand-sm fixed-top aes-nav">' +
+    '<nav class="navbar navbar-expand fixed-top aes-nav">' +
     ' <div class="container">' +
     '  <button class="navbar-toggler border-0 shadow-none ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#aesNav" aria-controls="aesNav" aria-expanded="false" aria-label="Menu"><i class="bi bi-list fs-2 text-aes"></i></button>' +
     '  <div class="collapse navbar-collapse justify-content-center" id="aesNav">' +
-    '   <ul class="navbar-nav gap-lg-1 py-3 py-sm-0">' +
+    '   <ul class="navbar-nav flex-row gap-1 gap-sm-2">' +
     '    <li class="nav-item"><a class="nav-link" href="#home" data-view="home"><i class="bi bi-house-door"></i>' + esc(menu.home || 'Home') + '</a></li>' +
     '    <li class="nav-item"><a class="nav-link" href="#units" data-view="units"><i class="bi bi-journal-bookmark"></i>' + esc(pag2) + '</a></li>' +
     '    <li class="nav-item"><a class="nav-link" href="#contact" data-view="contact"><i class="bi bi-chat-dots"></i>' + esc(menu.contacto || 'Contact') + '</a></li>' +
@@ -76,7 +76,7 @@
     rayos('tl') + rayos('br') +
     ' <div class="container position-relative">' +
     '  <div class="row align-items-center g-5">' +
-    '   <div class="col-lg-6">' +
+    '   <div class="col-md-6">' +
     '    <span class="aes-kicker"><span class="dot"></span>' + esc(C.etiquetaPortada || 'Course Introduction') + '</span>' +
     '    <h1' + (nombre.length > 13 ? ' class="long"' : '') + '>' + esc(nombre) + '<span class="bar"></span></h1>' +
     '    <div class="d-flex flex-wrap gap-3 mt-4">' +
@@ -84,7 +84,7 @@
     '     <a href="#units" data-view="units" class="btn btn-aes btn-aes-ghost">' + esc(pag2) + ' <i class="bi bi-arrow-right-short ms-1"></i></a>' +
     '    </div>' +
     '   </div>' +
-    '   <div class="col-lg-6">' +
+    '   <div class="col-md-6">' +
     (D.imagenPortada ?
     '    <figure class="hero-figure m-0">' +
     '     <img src="' + esc(D.imagenPortada) + '" alt="' + esc(nombre) + '">' +
@@ -125,7 +125,7 @@
   }
 
   var botones = unidades.map(function (u, i) {
-    return '<button class="unit-btn' + (i === 0 ? ' active' : '') + '" id="unit-' + (i + 1) + '-tab" data-bs-toggle="pill" data-bs-target="#unit-' + (i + 1) + '" type="button" role="tab" aria-controls="unit-' + (i + 1) + '" aria-selected="' + (i === 0) + '">' +
+    return '<button class="unit-btn' + (i === 0 ? ' active' : '') + '" id="unit-' + (i + 1) + '-tab" data-bs-toggle="pill" data-bs-target="#unit-' + (i + 1) + '" title="' + esc(u.nombre) + '" type="button" role="tab" aria-controls="unit-' + (i + 1) + '" aria-selected="' + (i === 0) + '">' +
       '<span class="num">' + romano(i) + '</span>' +
       '<span><span class="lbl">' + esc(u.etiqueta) + '</span><span class="nm">' + esc(u.nombre) + '</span></span>' +
       '<i class="bi bi-chevron-right chev" aria-hidden="true"></i></button>';
@@ -203,11 +203,11 @@
     ' <div class="shade"></div>' + rayos('br') +
     ' <div class="container position-relative">' +
     '  <div class="row align-items-center g-5">' +
-    '   <div class="col-lg-7">' +
+    '   <div class="col-md-6 col-lg-7">' +
     '    <div class="logo-chip mb-4"><img src="' + esc(C.logo) + '" alt="' + esc(C.escuela) + '"></div>' +
     '    <h2>' + msgHtml + '</h2>' +
     '   </div>' +
-    '   <div class="col-lg-5"><div class="social-card"><div class="social">' + enlaces + '</div></div></div>' +
+    '   <div class="col-md-6 col-lg-5"><div class="social-card"><div class="social">' + enlaces + '</div></div></div>' +
     '  </div>' +
     ' </div>' +
     ' <div class="copy">&copy; ' + esc(C.escuela) + ' · ' + esc(D.titulo || nombre) + '</div>' +
