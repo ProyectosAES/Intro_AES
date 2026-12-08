@@ -57,11 +57,11 @@
 
   // ---------- menu superior ----------
   var html = '' +
-    '<nav class="navbar navbar-expand-lg fixed-top aes-nav">' +
+    '<nav class="navbar navbar-expand-sm fixed-top aes-nav">' +
     ' <div class="container">' +
     '  <button class="navbar-toggler border-0 shadow-none ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#aesNav" aria-controls="aesNav" aria-expanded="false" aria-label="Menu"><i class="bi bi-list fs-2 text-aes"></i></button>' +
     '  <div class="collapse navbar-collapse justify-content-center" id="aesNav">' +
-    '   <ul class="navbar-nav gap-lg-1 py-3 py-lg-0">' +
+    '   <ul class="navbar-nav gap-lg-1 py-3 py-sm-0">' +
     '    <li class="nav-item"><a class="nav-link" href="#home" data-view="home"><i class="bi bi-house-door"></i>' + esc(menu.home || 'Home') + '</a></li>' +
     '    <li class="nav-item"><a class="nav-link" href="#units" data-view="units"><i class="bi bi-journal-bookmark"></i>' + esc(pag2) + '</a></li>' +
     '    <li class="nav-item"><a class="nav-link" href="#contact" data-view="contact"><i class="bi bi-chat-dots"></i>' + esc(menu.contacto || 'Contact') + '</a></li>' +

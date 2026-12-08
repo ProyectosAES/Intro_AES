@@ -143,7 +143,7 @@ body{font-family:var(--bs-font-sans-serif);color:var(--aes-ink);background:var(-
   .side{height:auto}
   .unit-stage,.unit-stage .tab-content,.unit-stage .tab-pane,.unit-panel{height:auto}
   .unit-panel-body{overflow:visible}
-  .goal-card .txt{overflow:visible}
+  .goal-card .txt{overflow:auto}
   .copy{position:relative;bottom:auto;margin:-2rem 0 1.5rem}
   .view-contact{flex-direction:column}
 }
@@ -178,3 +178,38 @@ body{font-family:var(--bs-font-sans-serif);color:var(--aes-ink);background:var(-
 .unit-accordion .accordion-button:not(.collapsed)::after{filter:brightness(0) invert(1)}
 .unit-accordion .accordion-body{padding:1rem}
 .unit-accordion .acc-title{font-weight:700;color:var(--aes-blue);font-size:.92rem;line-height:1.4;margin:0 0 .9rem}
+
+/* ===== Ajustes para verse dentro del iframe de Moodle ===== */
+/* La columna izquierda (objetivo + unidades) ya no aplasta el objetivo: se desplaza si no cabe */
+@media (min-width:992px){
+  .side{overflow-y:auto;overflow-x:hidden;padding:4px 6px 4px 4px;margin:-4px -6px -4px -4px}
+  .side::-webkit-scrollbar{width:6px}
+  .side::-webkit-scrollbar-thumb{background:#cdd7ec;border-radius:6px}
+  .goal-card{flex:0 1 auto;min-height:9.5rem}
+  .goal-card .txt{overflow:auto}
+}
+/* textos pequenos un poco mas legibles */
+.unit-btn .lbl,.unit-accordion .accordion-button .lbl{font-size:.7rem}
+.unit-btn .nm{font-size:.84rem}
+/* menu en linea desde 576px (tablet / iframe angosto) */
+@media (max-width:767.98px){
+  .aes-nav .nav-link{padding:.45rem .8rem!important;font-size:.84rem}
+}
+/* modal: el video nunca es mas alto que el iframe */
+.aes-modal .modal-dialog{max-width:min(800px,calc((100vh - 10rem) * 16 / 9 + 3rem));margin-left:auto;margin-right:auto}
+/* iframes bajos: menu mas delgado y cada pantalla se puede desplazar */
+@media (max-height:640px){
+  :root{--nav-h:58px}
+  .aes-nav .nav-link{padding:.4rem .9rem!important}
+  .view{overflow-y:auto}
+  .view-home .container,.view-contact .container{padding-top:1.5rem;padding-bottom:2rem}
+  .view-home h1{margin:.7rem 0 .6rem}
+  .view-units .wrap{padding-top:1rem;padding-bottom:1rem}
+  .hero-figure img{max-height:calc(100vh - var(--nav-h) - 6rem)}
+  .logo-chip img{height:50px}
+  .social-card{padding:1rem}
+  .social a{padding:.5rem .8rem}
+  .aes-modal .modal-header{padding:1rem 1.5rem}
+  .aes-modal .modal-body{padding:1rem}
+  .aes-modal .modal-dialog{margin-top:.75rem;margin-bottom:.75rem}
+}
