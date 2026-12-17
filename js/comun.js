@@ -17,7 +17,7 @@ window.AES_COMUN = {
     unidadesSolo: "Units",
     contacto: "Contact"
   },
-  botonInicio: "LET'S GO",                   // boton rojo de la portada (abre la descripcion)
+  botonInicio: "WELCOME TO THE COURSE",      // boton rojo de la portada (abre la descripcion)
   etiquetaPortada: "Course Introduction",  // etiqueta sobre el nombre del curso en la portada
   textoSinVideo: "Video coming soon.",       // aviso del modal cuando el curso aun no tiene video
   tituloUnidades: "Units",                   // titulo sobre la lista de unidades

@@ -15,7 +15,7 @@ window.CURSO = {
   // ========== PANTALLA 1: HOME ==========
   imagenPortada: "assets/img/leadership-skills-development-portada.png",
 
-  // ---------- Modal "Course Description" (boton LET'S GO): solo video ----------
+  // ---------- Modal "Course Description" (boton WELCOME TO THE COURSE): solo video ----------
   descripcion: {
     titulo: "Course Description",
     // Enlace del video de Vimeo (ej. "https://vimeo.com/123456789"). Si queda "", el modal avisa que el video no esta disponible.

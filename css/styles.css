@@ -11,7 +11,9 @@ body{font-family:var(--bs-font-sans-serif);color:var(--aes-ink);background:var(-
 .text-aes{color:var(--aes-blue)!important}
 
 /* menu superior */
-.aes-nav{height:var(--nav-h);background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--aes-line);box-shadow:0 8px 30px rgba(16,37,81,.06)}
+.aes-nav{height:var(--nav-h);background:rgba(255,255,255,.97);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid rgba(16,37,81,.14);box-shadow:0 4px 14px rgba(16,37,81,.14)}
+/* franja de color arriba para que el menu contraste con el fondo blanco de Moodle */
+.aes-nav::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--aes-red) 0 30%,var(--aes-blue) 30% 100%)}
 .aes-nav .navbar-brand img{height:42px;width:auto}
 .aes-nav .brand-course{font-size:.78rem;font-weight:600;color:var(--aes-muted);border-left:2px solid var(--aes-line);padding-left:.8rem;margin-left:.2rem;line-height:1.25}
 .aes-nav .nav-link{display:flex;align-items:center;gap:.45rem;font-weight:600;font-size:.9rem;color:var(--aes-ink);padding:.55rem 1.05rem!important;border-radius:999px;transition:all .2s}

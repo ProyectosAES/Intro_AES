@@ -18,7 +18,7 @@ Abre `js/data/<curso>.js` con un editor de texto (Bloc de notas, VS Code…). Es
 | Pantalla | Qué se edita |
 |---|---|
 | **Home** | `nombre`, `imagenPortada` |
-| **Modal Course Description** (botón LET'S GO) | `descripcion` → `titulo`, `video` (enlace de Vimeo; solo video, sin texto) |
+| **Modal Course Description** (botón WELCOME TO THE COURSE) | `descripcion` → `titulo`, `video` (enlace de Vimeo; solo video, sin texto) |
 | **Objective & Units** | `objetivoGeneral` → `titulo`, `texto` · `unidades` → `etiqueta`, `nombre`, `titulo`, `objetivos`, `competencias` |
 | **Contact** | en `js/comun.js` (se aplica a todos los cursos) |
 

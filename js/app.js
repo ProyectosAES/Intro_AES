@@ -80,8 +80,7 @@
     '    <span class="aes-kicker"><span class="dot"></span>' + esc(C.etiquetaPortada || 'Course Introduction') + '</span>' +
     '    <h1' + (nombre.length > 13 ? ' class="long"' : '') + '>' + esc(nombre) + '<span class="bar"></span></h1>' +
     '    <div class="d-flex flex-wrap gap-3 mt-4">' +
-    '     <button type="button" class="btn btn-aes btn-aes-red pulse" data-bs-toggle="modal" data-bs-target="#descModal"><i class="bi bi-play-fill me-1"></i> ' + esc(C.botonInicio || "LET'S GO") + '</button>' +
-    '     <a href="#units" data-view="units" class="btn btn-aes btn-aes-ghost">' + esc(pag2) + ' <i class="bi bi-arrow-right-short ms-1"></i></a>' +
+    '     <button type="button" class="btn btn-aes btn-aes-red pulse" data-bs-toggle="modal" data-bs-target="#descModal"><i class="bi bi-play-fill me-1"></i> ' + esc(C.botonInicio || 'WELCOME TO THE COURSE') + '</button>' +
     '    </div>' +
     '   </div>' +
     '   <div class="col-md-6">' +
