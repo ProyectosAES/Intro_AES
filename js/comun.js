@@ -29,7 +29,7 @@ window.AES_COMUN = {
 
   // ---------- Pantalla 3: CONTACT ----------
   contacto: {
-    mensaje: "Formamos Futuros Líderes",     // la ultima palabra sale en rojo
+    mensaje: "Shaping Future Leaders",       // la ultima palabra sale en rojo
     imagenFondo: "assets/img/aes-comunidad.jpg",
     // icono: facebook, instagram, tiktok, web (u otro nombre de Bootstrap Icons, ej. "youtube", "linkedin")
     enlaces: [
