@@ -19,7 +19,7 @@ window.CURSO = {
   descripcion: {
     titulo: "Course Description",
     // Enlace del video de Vimeo (ej. "https://vimeo.com/123456789"). Si queda "", el modal avisa que el video no esta disponible.
-    video: "https://vimeo.com/835833458?h=835833458"
+    video: "https://vimeo.com/1235171813"
   },
 
   // ========== PANTALLA 2: OBJECTIVE & UNITS ==========
